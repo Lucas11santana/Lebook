@@ -1,5 +1,5 @@
 import { Image, Text, View } from "react-native";
-import { COVER_THEMES } from "../data/mockBooks";
+import { COVER_THEMES } from "../constants/themes";
 
 /**
  * Capa de livro reutilizável.

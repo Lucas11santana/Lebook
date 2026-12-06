@@ -6,6 +6,7 @@ import BookCover from "./BookCover";
  * Cartão horizontal da seção "Lendo agora" com destaque para o progresso atual.
  */
 export default function ReadingNowCard({ book, onPress }) {
+  const hasTotalPages = book.totalPages > 0;
   const progress = getReadingProgress(book.currentPage, book.totalPages);
 
   return (
@@ -16,7 +17,7 @@ export default function ReadingNowCard({ book, onPress }) {
       <View className="w-[68px]">
         <BookCover
           title={book.title}
-          author={book.author}
+          author={book.author || "Sem autor"}
           coverUri={book.coverUri}
           coverTheme={book.coverTheme}
           compact
@@ -29,7 +30,7 @@ export default function ReadingNowCard({ book, onPress }) {
             numberOfLines={1}
             className="text-[11px] font-medium text-accent uppercase tracking-wider mb-1"
           >
-            {book.genre}
+            {book.genre || "Geral"}
           </Text>
           <Text
             numberOfLines={2}
@@ -38,19 +39,24 @@ export default function ReadingNowCard({ book, onPress }) {
             {book.title}
           </Text>
           <Text numberOfLines={1} className="text-xs text-secondary mt-0.5">
-            {book.author}
+            {book.author || "Autor não informado"}
           </Text>
         </View>
 
         <View className="mt-2.5">
-          <View className="h-1.5 w-full bg-surface rounded-full overflow-hidden">
-            <View
-              style={{ width: `${progress}%` }}
-              className="h-full bg-accent rounded-full"
-            />
-          </View>
-          <Text className="text-[11px] text-secondary mt-1.5">
-            Pág. {book.currentPage} de {book.totalPages} · {progress}%
+          {hasTotalPages ? (
+            <View className="h-1.5 w-full bg-surface rounded-full overflow-hidden mb-1.5">
+              <View
+                style={{ width: `${progress}%` }}
+                className="h-full bg-accent rounded-full"
+              />
+            </View>
+          ) : null}
+
+          <Text className="text-[11px] text-secondary">
+            {hasTotalPages
+              ? `Pág. ${book.currentPage} de ${book.totalPages} · ${progress}%`
+              : `Página atual: ${book.currentPage}`}
           </Text>
         </View>
       </View>
