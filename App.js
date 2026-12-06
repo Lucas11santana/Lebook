@@ -72,30 +72,24 @@ export default function App() {
           onPressAdd={handleOpenAddModal}
         />
 
-        {formVisible ? (
-          <BookFormModal
-            key={bookToEdit?.id || "new-book"}
-            visible
-            bookToEdit={bookToEdit}
-            onClose={() => {
-              setFormVisible(false);
-              setBookToEdit(null);
-            }}
-            onSubmit={handleFormSubmit}
-          />
-        ) : null}
+        <BookFormModal
+          visible={formVisible}
+          bookToEdit={bookToEdit}
+          onClose={() => {
+            setFormVisible(false);
+            setBookToEdit(null);
+          }}
+          onSubmit={handleFormSubmit}
+        />
 
-        {selectedBook ? (
-          <BookDetailModal
-            key={selectedBook.id}
-            visible
-            book={selectedBook}
-            onClose={() => setSelectedBookId(null)}
-            onEdit={handleOpenEditModal}
-            onSaveProgress={saveProgress}
-            onDelete={removeBook}
-          />
-        ) : null}
+        <BookDetailModal
+          visible={Boolean(selectedBook)}
+          book={selectedBook}
+          onClose={() => setSelectedBookId(null)}
+          onEdit={handleOpenEditModal}
+          onSaveProgress={saveProgress}
+          onDelete={removeBook}
+        />
       </View>
     </SafeAreaProvider>
   );
