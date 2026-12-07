@@ -15,7 +15,7 @@
       "adaptiveIcon": {
         "backgroundColor": "#46644D",
         "foregroundImage": "./assets/lebook-foreground.png",
-        "backgroundImage": "./assets/logo-round.png",
+        "backgroundImage": "./assets/lebook-foreground.png",
         "monochromeImage": "./assets/Lebook-back.png"
       }
     },
@@ -25,7 +25,21 @@
     },
     "plugins": [
       "expo-font",
-      "expo-sqlite"
-    ]
+      "expo-sqlite",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/lebook-foreground.png",
+          "imageWidth": 180,
+          "resizeMode": "contain",
+          "backgroundColor": "#46644D"
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "aef4305a-0063-48f4-ad1d-6ec0ca665959"
+      }
+    }
   }
 }
