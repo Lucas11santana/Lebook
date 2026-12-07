@@ -13,15 +13,15 @@
     "android": {
       "package": "com.lebook.app",
       "adaptiveIcon": {
-        "backgroundColor": "#FAF8F5",
-        "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
-        "monochromeImage": "./assets/android-icon-monochrome.png"
+        "backgroundColor": "#46644D",
+        "foregroundImage": "./assets/lebook-foreground.png",
+        "backgroundImage": "./assets/logo-round.png",
+        "monochromeImage": "./assets/Lebook-back.png"
       }
     },
     "web": {
       "bundler": "metro",
-      "favicon": "./assets/favicon.png"
+      "favicon": "./assets/logo-round.png"
     },
     "plugins": [
       "expo-font",
