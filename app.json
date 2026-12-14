@@ -14,9 +14,9 @@
       "package": "com.lebook.app",
       "adaptiveIcon": {
         "backgroundColor": "#46644D",
-        "foregroundImage": "./assets/lebook-foreground.png",
-        "backgroundImage": "./assets/lebook-foreground.png",
-        "monochromeImage": "./assets/Lebook-back.png"
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
       }
     },
     "web": {
@@ -29,7 +29,7 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/lebook-foreground.png",
+          "image": "./assets/splash-icon.png",
           "imageWidth": 180,
           "resizeMode": "contain",
           "backgroundColor": "#46644D"
