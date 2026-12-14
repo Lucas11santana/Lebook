@@ -140,13 +140,20 @@ export function useBooks() {
     }
   }, []);
 
-  const saveProgress = useCallback(async (bookId, { currentPage, status }) => {
-    const updated = await updateBook(bookId, { currentPage, status });
-    setBooks((prev) =>
-      prev.map((item) => (item.id === updated.id ? updated : item))
-    );
-    return updated;
-  }, []);
+  const saveProgress = useCallback(
+    async (bookId, { currentPage, totalPages, status }) => {
+      const updated = await updateBook(bookId, {
+        currentPage,
+        totalPages,
+        status,
+      });
+      setBooks((prev) =>
+        prev.map((item) => (item.id === updated.id ? updated : item))
+      );
+      return updated;
+    },
+    []
+  );
 
   const removeBook = useCallback(async (book) => {
     await deleteBookById(book.id);

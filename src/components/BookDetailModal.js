@@ -12,18 +12,18 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { openPdfFile } from "../services/fileStorage";
 import { getReadingProgress, getStatusLabel } from "../utils/bookHelpers";
 import BookCover from "./BookCover";
 
 /**
- * Modal de detalhes do livro: leitura do PDF, atualização da última página lida,
+ * Modal de detalhes do livro: acesso ao leitor embutido, atualização da página lida,
  * edição e exclusão.
  */
 export default function BookDetailModal({
   visible,
   book,
   onClose,
+  onRead,
   onEdit,
   onSaveProgress,
   onDelete,
@@ -41,17 +41,12 @@ export default function BookDetailModal({
   const hasTotalPages = book.totalPages > 0;
   const progress = getReadingProgress(book.currentPage, book.totalPages);
   const statusLabel = getStatusLabel(book);
-
-  async function handleOpenPdf() {
-    try {
-      await openPdfFile(book.pdfUri, book.title);
-    } catch (err) {
-      Alert.alert(
-        "Não foi possível abrir o PDF",
-        err.message || "Verifique se há um leitor de PDF disponível no aparelho."
-      );
-    }
-  }
+  const readButtonLabel =
+    book.status === "reading" && book.currentPage > 0
+      ? `Continuar leitura · Pág. ${book.currentPage}`
+      : book.status === "completed"
+        ? "Ler novamente"
+        : "Ler livro";
 
   async function handleUpdatePage(nextPage, explicitStatus) {
     const safePage = Math.max(0, Number(nextPage) || 0);
@@ -195,14 +190,14 @@ export default function BookDetailModal({
             </View>
           </View>
 
-          {/* Ação principal: abrir PDF */}
+          {/* Ação principal: abrir leitor embutido */}
           <Pressable
-            onPress={handleOpenPdf}
+            onPress={() => onRead(book)}
             className="bg-accent rounded-xl h-12 flex-row items-center justify-center mb-6 active:opacity-85"
           >
             <Feather name="book-open" size={18} color="#FAF8F5" />
             <Text className="text-paper text-[15px] font-semibold ml-2">
-              Abrir PDF para leitura
+              {readButtonLabel}
             </Text>
           </Pressable>
 

@@ -116,29 +116,3 @@ export function deleteLocalFile(uri) {
     // Evita interromper o fluxo caso o arquivo já tenha sido removido manualmente
   }
 }
-
-/**
- * Abre o PDF salvo localmente utilizando o fluxo nativo de visualização do sistema.
- */
-export async function openPdfFile(pdfUri, title = "Livro") {
-  if (!pdfUri) {
-    throw new Error("Nenhum arquivo PDF vinculado a este livro.");
-  }
-
-  const file = new File(pdfUri);
-  if (!file.exists) {
-    throw new Error("O arquivo PDF não foi encontrado no armazenamento local.");
-  }
-
-  const canPreview = await file.canPreview({ mimeType: "application/pdf" });
-  if (!canPreview) {
-    throw new Error(
-      "Nenhum leitor de PDF instalado no aparelho foi encontrado para abrir este arquivo."
-    );
-  }
-
-  await file.preview({
-    title,
-    mimeType: "application/pdf",
-  });
-}

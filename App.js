@@ -6,6 +6,7 @@ import { SafeAreaProvider } from "react-native-safe-area-context";
 import BookDetailModal from "./src/components/BookDetailModal";
 import BookFormModal from "./src/components/BookFormModal";
 import BottomNavBar from "./src/components/BottomNavBar";
+import PdfReaderModal from "./src/components/PdfReaderModal";
 import { useBooks } from "./src/hooks/useBooks";
 import LibraryScreen from "./src/screens/LibraryScreen";
 import OrganizeScreen from "./src/screens/OrganizeScreen";
@@ -18,10 +19,16 @@ export default function App() {
   const [formVisible, setFormVisible] = useState(false);
   const [bookToEdit, setBookToEdit] = useState(null);
   const [selectedBookId, setSelectedBookId] = useState(null);
+  const [readingBookId, setReadingBookId] = useState(null);
 
   const selectedBook = useMemo(
     () => books.find((item) => item.id === selectedBookId) || null,
     [books, selectedBookId]
+  );
+
+  const readingBook = useMemo(
+    () => books.find((item) => item.id === readingBookId) || null,
+    [books, readingBookId]
   );
 
   function handleOpenAddModal() {
@@ -33,6 +40,19 @@ export default function App() {
     setSelectedBookId(null);
     setBookToEdit(book);
     setFormVisible(true);
+  }
+
+  function handleOpenReader(book) {
+    setSelectedBookId(null);
+    setReadingBookId(book.id);
+  }
+
+  function handleCloseReader() {
+    const closedId = readingBookId;
+    setReadingBookId(null);
+    if (closedId) {
+      setSelectedBookId(closedId);
+    }
   }
 
   async function handleFormSubmit(formValues, editingTarget) {
@@ -72,24 +92,41 @@ export default function App() {
           onPressAdd={handleOpenAddModal}
         />
 
-        <BookFormModal
-          visible={formVisible}
-          bookToEdit={bookToEdit}
-          onClose={() => {
-            setFormVisible(false);
-            setBookToEdit(null);
-          }}
-          onSubmit={handleFormSubmit}
-        />
+        {formVisible ? (
+          <BookFormModal
+            key={bookToEdit?.id || "new-book"}
+            visible
+            bookToEdit={bookToEdit}
+            onClose={() => {
+              setFormVisible(false);
+              setBookToEdit(null);
+            }}
+            onSubmit={handleFormSubmit}
+          />
+        ) : null}
 
-        <BookDetailModal
-          visible={Boolean(selectedBook)}
-          book={selectedBook}
-          onClose={() => setSelectedBookId(null)}
-          onEdit={handleOpenEditModal}
-          onSaveProgress={saveProgress}
-          onDelete={removeBook}
-        />
+        {selectedBook ? (
+          <BookDetailModal
+            key={`${selectedBook.id}-${selectedBook.currentPage}-${selectedBook.status}`}
+            visible
+            book={selectedBook}
+            onClose={() => setSelectedBookId(null)}
+            onRead={handleOpenReader}
+            onEdit={handleOpenEditModal}
+            onSaveProgress={saveProgress}
+            onDelete={removeBook}
+          />
+        ) : null}
+
+        {readingBook ? (
+          <PdfReaderModal
+            key={readingBook.id}
+            visible
+            book={readingBook}
+            onClose={handleCloseReader}
+            onSaveProgress={saveProgress}
+          />
+        ) : null}
       </View>
     </SafeAreaProvider>
   );
